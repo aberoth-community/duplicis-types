@@ -9,7 +9,10 @@ declare module '@duplicis/plugin-settings' {
   export const AppMixin: Duplicis.Target<Aberoth.AppConstructor>
   export const GameMixin: Duplicis.Target<Aberoth.GameConstructor>
   export const ConnectionMixin: Duplicis.Target<Aberoth.ConnectionConstructor>
-  export const SettingPlugin: Duplicis.PluginConstructor
+  export const SettingPlugin: Duplicis.PluginConstructor & {
+    /** Open settings, optionally selecting a plugin's configuration. */
+    openMenu(plugin?: Duplicis.PluginConstructor): void
+  }
   export default SettingPlugin
 }
 
