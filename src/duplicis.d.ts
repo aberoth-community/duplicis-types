@@ -73,6 +73,8 @@ export namespace Duplicis {
 
     /** Text options. */
     export interface Text extends Base {
+      /** Settings input presentation; color stores a #rrggbb string like an ordinary text binding. */
+      input?: 'text' | 'color'
       default?: string
       i18n?: i18n
       max?: number

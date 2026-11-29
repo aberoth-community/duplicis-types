@@ -187,6 +187,7 @@ export interface UtilityMouse {
 }
 
 export interface PluginUtilsScope {
+  readonly nameLabels: UtilityNameLabels
   readonly keyBindings: UtilityKeyBindings
   readonly owner: string
   readonly profileId: number | undefined
@@ -207,6 +208,29 @@ export interface PluginUtilsScope {
   /** Report metadata only; never pass messages, drafts, or credentials. */
   report(message: string): void
   dispose(): void
+}
+
+/** A separate annotation; never changes the target's native text or hit box. */
+export interface NameLabel {
+  /** Stable key unique across this plugin's providers. */
+  readonly key: string
+  readonly targetId: number
+  /** Guard against a native text ID being reused for a different name. */
+  readonly name: string
+  readonly text: string
+  readonly position?: 'above' | 'left' | 'right'
+  /** Join the lowest compatible row. False creates an exclusive row. Default: false. */
+  readonly shareLine?: boolean
+  readonly color?: string
+  /** Native font code; defaults to the name's font. */
+  readonly font?: number
+  /** Lower numbers are placed first, closest to the name. Default: 0. */
+  readonly priority?: number
+}
+
+export interface UtilityNameLabels {
+  /** Called once per frame with current native name tags. Automatically removed on owner exit. */
+  register(read: (names: readonly RenderedText[]) => readonly NameLabel[]): Disposer
 }
 
 export interface PluginUtils {

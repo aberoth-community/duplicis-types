@@ -1,3 +1,20 @@
+declare module '@duplicis/plugin-npc-extras' {
+  export interface MobInfo {
+    readonly name: string
+    readonly uniqueMob: boolean | null
+    readonly minHp: number | null
+    readonly maxHp: number | null
+    readonly baseExp: number | null
+    readonly challengeLevel: number | null
+    readonly superFastSpawn: number | null
+    readonly fastSpawn: number | null
+    readonly averageSpawn: number | null
+    readonly longSpawn: number | null
+  }
+  /** Case-insensitive catalog lookup; missing observations are null. */
+  export function getMobInfo(name: string): MobInfo | undefined
+}
+
 declare module '@duplicis/plugin-auth' {
   import { Duplicis } from '@duplicis/types'
   export const AuthPlugin: Duplicis.PluginConstructor
@@ -5,6 +22,14 @@ declare module '@duplicis/plugin-auth' {
 }
 
 declare module '@duplicis/plugin-settings' {
+  export interface ColorPickerProps {
+    id?: string
+    value: string
+    label?: string
+    onchange: (color: string) => unknown | Promise<unknown>
+    element?: HTMLElement
+  }
+  export const ColorPicker: import('svelte').Component<ColorPickerProps, {}, 'element'>
   import { Duplicis, type Aberoth } from '@duplicis/types'
   export const AppMixin: Duplicis.Target<Aberoth.AppConstructor>
   export const GameMixin: Duplicis.Target<Aberoth.GameConstructor>
