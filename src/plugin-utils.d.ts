@@ -221,6 +221,8 @@ export interface NameLabel {
   readonly position?: 'above' | 'left' | 'right'
   /** Join the lowest compatible row. False creates an exclusive row. Default: false. */
   readonly shareLine?: boolean
+  /** Preferred side within a shared row. Default yields to the other label's preference. */
+  readonly alignment?: 'default' | 'left' | 'right'
   readonly color?: string
   /** Native font code; defaults to the name's font. */
   readonly font?: number
