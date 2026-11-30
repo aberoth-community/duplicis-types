@@ -11,9 +11,9 @@ export type Realm =
   | 'yellow'
   | 'cyan'
   | 'blue'
-  | 'Arcane Knowledge'
-  | 'Arcane Power'
-  | 'Arcane Life'
+  | 'arcane knowledge'
+  | 'arcane power'
+  | 'arcane life'
   | 'unknown'
 export interface UtilityRealm {
   /** Current realm, identified from the native realm-icon canvas. */
