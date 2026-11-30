@@ -2,6 +2,25 @@ import type Duplicis from './duplicis'
 import type { ColorHex, Scale, Vec2 } from './unit'
 
 export type Disposer = () => void
+export type Realm =
+  | 'white'
+  | 'black'
+  | 'green'
+  | 'red'
+  | 'purple'
+  | 'yellow'
+  | 'cyan'
+  | 'blue'
+  | 'Arcane Knowledge'
+  | 'Arcane Power'
+  | 'Arcane Life'
+  | 'unknown'
+export interface UtilityRealm {
+  /** Current realm, identified from the native realm-icon canvas. */
+  getSnapshot(): Realm
+  /** Subscribe to future realm samples, including repeated values. No initial callback. */
+  observe(callback: (realm: Realm) => void): Disposer
+}
 export type KeyBindingAction = 'up' | 'down' | 'left' | 'right' | 'fight'
 /** Accepted profile configuration, not a server acknowledgement. */
 export type KeyBindingsSnapshot = Readonly<
@@ -187,6 +206,7 @@ export interface UtilityMouse {
 }
 
 export interface PluginUtilsScope {
+  readonly realm: UtilityRealm
   readonly nameLabels: UtilityNameLabels
   readonly keyBindings: UtilityKeyBindings
   readonly owner: string
@@ -236,6 +256,7 @@ export interface UtilityNameLabels {
 }
 
 export interface PluginUtils {
+  readonly realm: UtilityRealm
   readonly keyBindings: UtilityKeyBindings
   readonly constants: GameConstants
   readonly colors: GameColors
