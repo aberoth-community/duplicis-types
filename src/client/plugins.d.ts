@@ -22,6 +22,19 @@ declare module '@duplicis/plugin-auth' {
 }
 
 declare module '@duplicis/plugin-settings' {
+  import type { Snippet } from 'svelte'
+  import { Duplicis, type Aberoth } from '@duplicis/types'
+
+  export interface PluginSideMenuProps {
+    plugin: Duplicis.PluginConstructor
+    title: string
+    settingsLabel?: string
+    sticky?: boolean
+    actions?: Snippet
+    children: Snippet
+  }
+  export const PluginSideMenu: import('svelte').Component<PluginSideMenuProps>
+
   export interface ColorPickerProps {
     id?: string
     value: string
@@ -30,7 +43,6 @@ declare module '@duplicis/plugin-settings' {
     element?: HTMLElement
   }
   export const ColorPicker: import('svelte').Component<ColorPickerProps, {}, 'element'>
-  import { Duplicis, type Aberoth } from '@duplicis/types'
   export const AppMixin: Duplicis.Target<Aberoth.AppConstructor>
   export const GameMixin: Duplicis.Target<Aberoth.GameConstructor>
   export const ConnectionMixin: Duplicis.Target<Aberoth.ConnectionConstructor>
