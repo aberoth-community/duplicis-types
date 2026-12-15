@@ -30,6 +30,8 @@ declare module '@duplicis/plugin-settings' {
     title: string
     settingsLabel?: string
     sticky?: boolean
+    /** Replaces the visible title, such as with view tabs; the title remains the accessible heading. */
+    heading?: Snippet
     actions?: Snippet
     children: Snippet
   }
@@ -59,6 +61,8 @@ declare module '@duplicis/plugin-chat-system' {
   export const AppMixin: Duplicis.Target<import('@duplicis/types').Aberoth.AppConstructor>
   export const MAX_SPEECH_LENGTH: 229
   export const INDICATOR_THRESHOLD: 6
+  /** Credential and identity prompts, which must never be recorded or echoed elsewhere. */
+  export function isServerPrompt(text: string): boolean
   /** Available after chat onLoad(); undefined before initialization and after teardown. */
   export function getChatSystem(): ChatSystemApi | undefined
   /** Register during the owner's onLoad(). Returns a disposer; owner exit also unregisters it. */

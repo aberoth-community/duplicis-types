@@ -151,6 +151,8 @@ export interface UtilityText {
   /** Current non-UI text, not a message history. */
   getSnapshot(windowId?: number): readonly RenderedText[]
   isReservedTextId(id: number): boolean
+  /** CSS font of a native font index (null is the default font), e.g. "italic 12px serif". */
+  fontFor(font: number | null): string | undefined
 }
 
 export interface UtilityNames {
