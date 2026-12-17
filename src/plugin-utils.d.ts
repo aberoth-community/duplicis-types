@@ -196,6 +196,40 @@ export interface UtilityHelpers {
   timeOfDay(now?: number): TimeOfDay
 }
 
+/** A small image from the game's global resource cache, identified once when first cached. */
+export interface ItemImage {
+  /** Global resource cache ID. */
+  readonly resourceId: number
+  /** PNG data URL of the image at its unscaled size, so it is the same at every screen size. */
+  readonly dataUrl: string
+  /** Name of the known item whose image this is, or undefined when no known item matches. */
+  readonly name: string | undefined
+}
+
+/** An item window under the pointer, on the game canvas or a slot with `data-window-id`. */
+export interface HoveredItem {
+  readonly windowId: number
+  /** Undefined until the window's image has been seen being cached. */
+  readonly image: ItemImage | undefined
+}
+
+/** Item images, named when the game first caches them, and the item under the pointer. */
+export interface UtilityItems {
+  /** Known item images by item name: built in, learned and registered. */
+  dataUrls(): Readonly<Record<string, readonly string[]>>
+  /** The image last drawn into an item window. */
+  inWindow(windowId: number): ItemImage | undefined
+  getHovered(): HoveredItem | undefined
+  /** Receive the hovered item when it or its image changes. No initial callback. */
+  observeHovered(callback: (item: HoveredItem | undefined) => void): Disposer
+  /** Name an item image until the owner exits. `dataUrl` comes from `ItemImage.dataUrl`. */
+  register(name: string, dataUrl: string): Disposer
+  /** Remember an item image across sessions. Resolves false when nothing could be saved. */
+  learn(name: string, dataUrl: string): Promise<boolean>
+  /** Forget learned images of an item, or only the given one. Built-in images stay. */
+  forget(name: string, dataUrl?: string): Promise<boolean>
+}
+
 export interface UtilityInput {
   sendKey(
     code: number,
@@ -233,6 +267,7 @@ export interface PluginUtilsScope {
   readonly names: UtilityNames
   readonly input: UtilityInput
   readonly mouse: UtilityMouse
+  readonly items: UtilityItems
   readonly text: UtilityText
   readonly session: {
     getSnapshot(): UtilitySession
@@ -277,6 +312,7 @@ export interface PluginUtils {
   readonly colors: GameColors
   readonly helpers: UtilityHelpers
   readonly names: UtilityNames
+  readonly items: Pick<UtilityItems, 'dataUrls' | 'inWindow' | 'getHovered'>
   readonly session: { getSnapshot(): UtilitySession }
   forPlugin(plugin: Duplicis.Plugin): PluginUtilsScope
 }
