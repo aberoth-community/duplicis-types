@@ -15,6 +15,17 @@ export type Realm =
   | 'arcane power'
   | 'arcane life'
   | 'unknown'
+export type TimeOfDay =
+  | 'midnight'
+  | 'after midnight'
+  | 'dawn'
+  | 'morning'
+  | 'late morning'
+  | 'noon'
+  | 'afternoon'
+  | 'late afternoon'
+  | 'evening'
+  | 'night'
 export interface UtilityRealm {
   /** Current realm, identified from the native realm-icon canvas. */
   getSnapshot(): Realm
@@ -181,6 +192,8 @@ export interface UtilityHelpers {
   isEditableTarget(event: Event, activeElement?: Element | null): boolean
   countLines(text: string): number
   wrapText(text: string, maxLineLength?: number): { text: string; lineCount: number }
+  /** Time of day as NPCs report it, at a Unix time in ms (default: now). */
+  timeOfDay(now?: number): TimeOfDay
 }
 
 export interface UtilityInput {
