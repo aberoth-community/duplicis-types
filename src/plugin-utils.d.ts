@@ -171,6 +171,14 @@ export interface UtilityNames {
   isNpcName(name: string): boolean
   isNameColor(color: unknown): boolean
   isSpecificName(text: string, color: unknown, name: string): boolean
+  /**
+   * A player name for matching: without the "*" a recently renamed character's tag shows, the
+   * "!" a wanted player's tag shows, or surrounding whitespace. Compare results
+   * case-insensitively. Use this before comparing names from tags, settings or other sources.
+   */
+  plainName(name: string): string
+  /** `plainName` capitalized as the game shows characters: "tomgass*" becomes "Tomgass". */
+  characterName(name: string): string
   findPlayerText(): RenderedText | undefined
   findAuthor(origin: Vec2 & { offset: number; windowId?: number }): string | undefined
 }
@@ -298,6 +306,21 @@ export interface NameLabel {
   readonly font?: number
   /** Lower numbers are placed first, closest to the name. Default: 0. */
   readonly priority?: number
+  /** Font size multiplier, clamped to 0.25–4. Default: 1. */
+  readonly scale?: number
+  /**
+   * Multiplier for the gap between the name and a left or right label's row, clamped to 0–4.
+   * A shared row uses its smallest value. Ignored above names. Default: 1.
+   */
+  readonly spacing?: number
+  /**
+   * Vertical placement of a left or right label. `baseline` labels share the name's baseline,
+   * with further rows stacked upward. `top` labels form a separate stack in the same column: the
+   * first row's top meets the top of the name's text and further rows follow below it, so a top
+   * and a baseline label can sit one above the other beside the name. Above-name labels ignore
+   * it. Default: baseline.
+   */
+  readonly verticalAlign?: 'baseline' | 'top'
 }
 
 export interface UtilityNameLabels {
