@@ -13,6 +13,7 @@
     "./client/core": "./src/client/core.d.ts",
     "./client/plugins": "./src/client/plugins.d.ts",
     "./package-json": "./src/package-json.d.ts",
+    "./plugin-guide": "./src/plugin-guide.d.ts",
     "./unit": "./src/unit.d.ts",
     "./plugin-utils": "./src/plugin-utils.d.ts",
     "./chat-system": "./src/chat-system.d.ts"
