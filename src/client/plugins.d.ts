@@ -18,6 +18,13 @@ declare module '@duplicis/plugin-npc-extras' {
 declare module '@duplicis/plugin-auth' {
   import { Duplicis } from '@duplicis/types'
   export const AuthPlugin: Duplicis.PluginConstructor
+  /** A character in the saved login list, without its password. */
+  export interface SavedCharacter {
+    name: string
+    realm: string
+  }
+  /** Characters saved in the current profile's login list, most recently used first. */
+  export function savedCharacters(): Promise<SavedCharacter[]>
   export default AuthPlugin
 }
 
