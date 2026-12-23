@@ -16,6 +16,11 @@ export interface PackageJSON extends JSONSchemaForNPMPackageJsonFiles {
      * is turned off, so it is read without importing the plugin.
      */
     guide?: string
+    /**
+     * Setting keys left out when a player copies a profile, for large or generated data that
+     * should not be duplicated. Every other setting is copied.
+     */
+    profileCopyExclude?: string[]
   }
   importmap?: Record<string, string>
   engines?: JSONSchemaForNPMPackageJsonFiles['engines'] | { duplicis?: string }
