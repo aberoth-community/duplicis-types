@@ -237,6 +237,16 @@ export namespace Duplicis {
     /** Plugin instance. */
     instance: Plugin
 
+    /**
+     * Copy this plugin's own per-profile data, kept outside its settings (such as in IndexedDB),
+     * when a player copies a profile. The client copies settings itself. Called after the new
+     * profile is saved, only for plugins whose module was loaded this session, whether or not
+     * either profile is active.
+     * @param source  Database id of the profile being copied.
+     * @param target  Database id of the new profile.
+     */
+    onProfileCopy?(source: number, target: number): Promise<void> | void
+
     /** Plugin constructor */
     new (): Plugin
 
