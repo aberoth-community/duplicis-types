@@ -14,6 +14,7 @@ export type Realm =
   | 'arcane knowledge'
   | 'arcane power'
   | 'arcane life'
+  | 'arcane creation'
   | 'unknown'
 export type TimeOfDay =
   | 'midnight'
